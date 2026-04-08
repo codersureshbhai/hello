@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Village Shop</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    img {
+      width: 120px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 35px;
+    }
+
+    #status {
+      font-size: 50px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 🔥 LOGO (yaha tu apna image lagayega) -->
+<img src="logo.jpg" alt="Shop Logo">
+
+<h1>Raju Samosa</h1>
+<div id="status">Loading...</div>
+
+<script>
+const API = "https://script.google.com/macros/s/AKfycbwP5AStPuifWanR22Hvn7FQhnTHsvF0z_3D5IVFccO9o_B4ZTHXO1lZgf70dIE8bR-e/exec";
+
+function loadStatus(){
+  fetch(API)
+  .then(res => res.json())
+  .then(data => {
+    let el = document.getElementById("status");
+
+    if(data.status === "OPEN"){
+      el.innerHTML = "🟢 OPEN";
+      el.style.color = "green";
+    } else {
+      el.innerHTML = "🔴 CLOSED";
+      el.style.color = "red";
+    }
+  });
+}
+
+loadStatus();
+setInterval(loadStatus, 5000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Owner Panel</title>
+</head>
+<body style="text-align:center; margin-top:100px;">
+
+<h1>Control Panel</h1>
+
+<button onclick="updateStatus('OPEN')" style="font-size:25px;">🟢 OPEN</button>
+<button onclick="updateStatus('CLOSED')" style="font-size:25px;">🔴 CLOSE</button>
+
+<p id="msg"></p>
+
+<script>
+const API = "https://script.google.com/macros/s/AKfycbwP5AStPuifWanR22Hvn7FQhnTHsvF0z_3D5IVFccO9o_B4ZTHXO1lZgf70dIE8bR-e/exec";
+
+function updateStatus(status){
+  fetch(API + "?status=" + status)
+  .then(() => {
+    document.getElementById("msg").innerText = "Updated to " + status;
+  });
+}
+</script>
+
+</body>
+</html>
